@@ -1,0 +1,37 @@
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+st.set_page_config(page_title="Sawan Finance Hub", layout="wide")
+st.title("📊 Sawan Finance Business Dashboard")
+
+# --- ENTER YOUR BUSINESS DATA HERE ---
+revenue = 100000
+expenses = 65000
+assets = 250000
+liabilities = 85000
+
+# Calculations
+profit = revenue - expenses
+net_worth = assets - liabilities
+
+# Top Row Metrics
+col1, col2, col3 = st.columns(3)
+col1.metric("Quarterly Profit", f"${profit:,}")
+col2.metric("Total Assets", f"${assets:,}")
+col3.metric("Total Liabilities", f"${liabilities:,}")
+
+st.divider()
+
+# Charts
+left, right = st.columns(2)
+with left:
+    st.subheader("Profit vs Expenses")
+    fig1 = px.bar(x=["Revenue", "Expenses"], y=[revenue, expenses], color=["Revenue", "Expenses"])
+    st.plotly_chart(fig1, use_container_width=True)
+
+with right:
+    st.subheader("Asset to Debt Ratio")
+    fig2 = px.pie(values=[assets, liabilities], names=["Assets", "Liabilities"], hole=0.4)
+    st.plotly_chart(fig2, use_container_width=True)
+
